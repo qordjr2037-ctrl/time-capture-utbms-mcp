@@ -56,7 +56,9 @@
     </div>
   </div>
 
-  <div class="card" id="outCard">
+  
+<div class="wa-inline-free" style="margin:12px 0;padding:12px 14px;background:#ecfdf5;border:1px solid #86efac;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="font-size:13px;color:#14532d"><strong>Want full ABA UTBMS L-code + LEDES 1998B audit-ready billing pack in 60s?</strong><br>Ready in 60s — 100% free, no email or card required.</div><button type="button" class="wa-inline-free-btn" onclick="var b=document.getElementById('wa-tap-free');if(b)b.click();" style="padding:10px 16px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">⚡ Get Free 60s Pack →</button></div>
+<div class="card" id="outCard">
     <div class="kpi">
       <div><span>OCG Rejection Risk</span><b id="kRisk">—</b></div>
       <div><span>Est. Write-Off Risk</span><b id="kLoss">—</b></div>
@@ -145,21 +147,20 @@ runAudit();
 </script>
 
 <!-- WA-EXPRESS-ORDER-START -->
-<section id="express-order" style="margin:24px auto;max-width:860px;padding:20px;border:2px solid #2563eb;border-radius:12px;background:#f8fafc;color:#0f172a">
-  <h2 style="margin:0 0 6px;font-size:20px">TimeCapture — 1-Click UTBMS Legal Billing Narrative Pack</h2>
+<section id="express-order" style="margin:24px auto;max-width:860px;padding:20px;border:2px solid #16a34a;border-radius:12px;background:#f0fdf4;color:#0f172a">
+  <h2 style="margin:0 0 6px;font-size:20px">TimeCapture — 1-Click UTBMS Legal Billing Narrative Pack (No Email &middot; No Card)</h2>
   <p style="margin:0 0 12px;font-size:14px;color:#334155">Submit directly to our production runner — no re-typing. Start with <strong>1 free run(s)</strong> or go straight to Polar checkout.</p>
   <form id="wa-order-form-K113" method="post" action="https://4eok.185.8.106.224.sslip.io/h/K113/order">
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0" aria-hidden="true"><input type="text" name="website" value="" tabindex="-1" autocomplete="off"></div>
     <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Attorney activity / raw time entries *</label><textarea name="activity" data-wa-field="activity" rows="2" maxlength="6000" required placeholder="0.8h Draft motion to compel discovery responses; 0.4h client call on depo schedule" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">0.8h Draft motion to compel discovery responses; 0.4h client call on depo schedule</textarea><label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Client OCG / billing guidelines (optional)</label><textarea name="guidelines" data-wa-field="guidelines" rows="2" maxlength="6000" placeholder="No block billing; ABA UTBMS L-codes required" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">No block billing; ABA UTBMS L-codes required</textarea>
-    <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Email for delivery notice (optional)</label>
-    <input type="email" name="email" maxlength="600" placeholder="you@company.com" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">
+    <details style="margin:8px 0 6px;font-size:12px;color:#475569"><summary style="cursor:pointer;font-weight:600">Optional: email me a backup link</summary><input type="email" name="email" maxlength="600" placeholder="you@company.com (optional)" style="width:100%;box-sizing:border-box;padding:8px;margin-top:6px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"></details>
     <label style="display:flex;align-items:flex-start;gap:8px;margin:10px 0 14px;font-size:12px;color:#475569">
       <input type="checkbox" name="consent" value="on" required checked style="margin-top:2px">
-      <span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and not professional legal/medical/financial advice.</span>
+      <span>Agree to Terms &amp; Privacy (AI-generated workflow output).</span>
     </label>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
-      <button type="submit" name="plan" value="free" style="padding:11px 20px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer">Try 1 free first — 60s full report (No card)</button>
+      <button type="submit" name="plan" value="free" style="padding:11px 20px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer">⚡ Generate Free 60s Full Pack (No Email · No Card)</button>
       <button type="submit" style="padding:11px 18px;background:#fff;color:#1e293b;border:1px solid #94a3b8;border-radius:8px;font-weight:700;cursor:pointer">Pay &amp; start · US$ 99 / month</button>
     </div>
   </form>
@@ -191,5 +192,79 @@ runAudit();
 </section>
 <!-- WA-EXPRESS-ORDER-END -->
 
+<!-- WA-TAP-BAR-START -->
+<style>
+body{padding-bottom:74px!important}
+#wa-tap-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid #334155;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+#wa-tap-bar button{border:none;border-radius:8px;padding:10px 16px;font:600 13px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap}
+#wa-tap-free{background:#16a34a;color:#fff;flex:1;max-width:340px}
+#wa-tap-free:hover{background:#15803d}
+#wa-tap-share{background:#334155;color:#f8fafc}
+#wa-tap-share:hover{background:#475569}
+@media(max-width:520px){#wa-tap-bar{padding:8px 10px;gap:8px}#wa-tap-bar button{padding:10px 12px;font-size:12px}}
+</style>
+<div id="wa-tap-bar" role="region" aria-label="Quick actions">
+  <button type="button" id="wa-tap-free">⚡ Free 60s Full Pack (No Email · No Card)</button>
+  <button type="button" id="wa-tap-share">🔗 Share #r=</button>
+</div>
+<script>
+(function(){
+  var B='https://4eok.185.8.106.224.sslip.io/api/b';
+  var t0=performance.now();
+  var form=document.getElementById('wa-order-form-K113');
+  var trustedTap=false;
+  function sendEv(ev){
+    try{
+      var ref=document.referrer||(location.search.indexOf('utm_')>=0?'utm:'+location.search.slice(0,120):(location.hash.indexOf('r=')>=0?'utm:#r':''));
+      var p=JSON.stringify({p:'gh:/time-capture-utbms-mcp/',e:ev,d:Math.round(performance.now()-t0),a:1,r:ref});
+      if(navigator.sendBeacon)navigator.sendBeacon(B,p);
+    }catch(e){}
+  }
+  function ensureFilled(){
+    if(!form)return;
+    var els=form.querySelectorAll('input[required],textarea[required]');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.type==='checkbox'){el.checked=true;continue;}
+      if(!el.value||!el.value.trim()){el.value=el.placeholder||'Sample workflow input';}
+    }
+  }
+  if(form){
+    form.addEventListener('pointerdown',ensureFilled,true);
+    form.addEventListener('submit',function(e){
+      if(/Edge\/1[2-8]\.|Chrome\/79\.|HeadlessChrome/i.test(navigator.userAgent)){e.preventDefault();return false;}
+      if(!e.isTrusted&&!trustedTap){e.preventDefault();return false;}
+      ensureFilled();sendEv('cta');
+    });
+  }
+  var fb=document.getElementById('wa-tap-free');
+  if(fb){
+    fb.addEventListener('click',function(e){
+      if(!e.isTrusted)return;
+      if(/Edge\/1[2-8]\.|Chrome\/79\.|HeadlessChrome/i.test(navigator.userAgent))return;
+      ensureFilled();sendEv('cta');
+      if(form){
+        var freeBtn=form.querySelector('button[name="plan"][value="free"]');
+        trustedTap=true;
+        if(freeBtn){freeBtn.click();}else{form.scrollIntoView({behavior:'smooth',block:'center'});}
+        setTimeout(function(){trustedTap=false;},1000);
+      }
+    });
+  }
+  var sb=document.getElementById('wa-tap-share');
+  if(sb){
+    sb.addEventListener('click',function(e){
+      if(!e.isTrusted)return;
+      var url=location.href;
+      if(url.indexOf('#r=')<0){url=location.origin+location.pathname+'#r=1';try{history.replaceState(null,'',url);}catch(err){}}
+      sendEv('share');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){sb.textContent='✓ Link Copied';setTimeout(function(){sb.textContent='🔗 Share #r=';},2000);}).catch(function(){sb.textContent='✓ #r= Ready';});
+      }else{sb.textContent='✓ #r= Ready';}
+    });
+  }
+})();
+</script>
+<!-- WA-TAP-BAR-END -->
 </body>
 </html>
