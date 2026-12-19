@@ -92,7 +92,7 @@ const ACTS=[
   ['A104','Review/analyze',/.*/]
 ];
 function ping(evt){
-  try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/beacon',JSON.stringify({h:'K113',t:evt,src:'gh-timecapture'}));}catch(e){}
+  try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'gh:/time-capture-utbms-mcp/',e:String(evt||'act').slice(0,10),d:Math.round(performance.now()),a:evt==='load'?0:1,r:(document.referrer||'').slice(0,200)}));}catch(e){}
 }
 function runAudit(){
   const text=document.getElementById('narr').value.trim();
