@@ -1,0 +1,28 @@
+{
+  "name": "time-capture-utbms-mcp",
+  "version": "0.1.0",
+  "description": "Offline ABA UTBMS / LEDES 1998B time capture & Outside Counsel Guideline (OCG) billing compliance MCP server for Clio & law firms.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "time-capture-utbms-mcp": "./bin/time-capture-utbms-mcp.js"
+  },
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "time-capture",
+    "utbms",
+    "ledes",
+    "clio",
+    "legal-billing",
+    "ocg",
+    "law-firm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/time-capture-utbms-mcp"
+  }
+}

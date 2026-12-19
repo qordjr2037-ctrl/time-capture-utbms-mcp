@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "time-capture-utbms-mcp",
+  "display_name": "TimeCapture UTBMS & LEDES Billing Guideline Auditor",
+  "version": "0.1.0",
+  "description": "Audit legal time entries against Outside Counsel Guidelines (OCG), classify ABA UTBMS/LEDES 1998B codes, and capture 0.1h billable entries from activity logs offline.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/time-capture-utbms-mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/time-capture-utbms-mcp"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/time-capture-utbms-mcp/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/time-capture-utbms-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/time-capture-utbms-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_ocg_billing_entry",
+      "description": "Audit a legal time entry narrative against Outside Counsel Guidelines (block billing, vague verbs, clerical overhead, missing UTBMS) and rewrite it."
+    },
+    {
+      "name": "classify_utbms_ledes",
+      "description": "Classify an activity narrative into ABA UTBMS Task & Activity codes and output a LEDES 1998B line item."
+    },
+    {
+      "name": "capture_timesheet_from_log",
+      "description": "Convert raw email, call, calendar, or document activity logs into 0.1-hour billable Clio/LEDES time entries and quantify unbilled leakage."
+    }
+  ]
+}

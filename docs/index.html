@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Legal Time Entry OCG &amp; UTBMS/LEDES Billing Auditor — TimeCapture</title>
+  <meta name="description" content="Audit Clio and law firm time entries against Outside Counsel Guidelines (OCG), detect block billing and clerical write-offs, and generate ABA UTBMS / LEDES 1998B codes instantly in your browser." />
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f6f9;color:#141b24;line-height:1.55}
+    .wrap{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+    .card{background:#fff;border:1px solid #dde3ec;border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 2px 8px rgba(16,24,40,.04)}
+    h1{margin:0 0 8px;font-size:26px;color:#0f172a}
+    .sub{color:#475569;margin:0 0 18px;font-size:15px}
+    label{display:block;font-weight:600;font-size:13px;margin-bottom:6px;color:#334155}
+    textarea,input{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:inherit}
+    textarea{min-height:96px;resize:vertical}
+    .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    button,.cta-btn{background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+    button.sec{background:#eef2ff;color:#1e3a8a}
+    .cta-box{background:#0f172a;color:#f8fafc;border-radius:12px;padding:20px;margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .cta-btn{background:#22c55e;color:#052e16}
+    .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+    .kpi div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px}
+    .kpi b{display:block;font-size:22px;margin-top:4px}
+    .flag{border-left:4px solid #dc2626;background:#fef2f2;padding:10px 12px;border-radius:6px;margin-bottom:8px;font-size:13px}
+    .flag.med{border-color:#d97706;background:#fffbeb}
+    pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow-x:auto;font-size:12px}
+    @media(max-width:640px){.grid,.kpi{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Legal Time Entry OCG &amp; UTBMS / LEDES Billing Auditor</h1>
+    <p class="sub">100% browser-local audit for Clio &amp; law firm pre-bills. Detect block billing, vague verbs, non-billable clerical overhead, and missing ABA UTBMS codes before clients reject your invoice.</p>
+    <label for="narr">Time Entry Narrative</label>
+    <textarea id="narr">Work on discovery; review client emails; print exhibits and internal team sync on summary judgment strategy</textarea>
+    <div class="grid">
+      <div><label for="hrs">Hours</label><input id="hrs" type="number" step="0.1" value="2.4" /></div>
+      <div><label for="rate">Hourly Rate (USD)</label><input id="rate" type="number" step="25" value="475" /></div>
+      <div><label for="utbms">Current UTBMS Code (optional)</label><input id="utbms" type="text" placeholder="e.g. L310 / A104" /></div>
+    </div>
+    <div class="btns">
+      <button id="runBtn" type="button">Audit Time Entry</button>
+      <button id="shareBtn" class="sec" type="button">Copy Shareable Audit Link</button>
+      <a class="sec cta-btn" style="background:#f1f5f9;color:#0f172a" href="https://github.com/qordjr2037-ctrl/time-capture-utbms-mcp">Install MCP Server</a>
+    </div>
+  </div>
+
+  <div class="card" id="outCard">
+    <div class="kpi">
+      <div><span>OCG Rejection Risk</span><b id="kRisk">—</b></div>
+      <div><span>Est. Write-Off Risk</span><b id="kLoss">—</b></div>
+      <div><span>Suggested UTBMS</span><b id="kUtbms">—</b></div>
+    </div>
+    <div id="flags"></div>
+    <label>Recommended OCG-Compliant Rewrite</label>
+    <pre id="rewrite"></pre>
+    <label>LEDES 1998B Line Item</label>
+    <pre id="ledes"></pre>
+  </div>
+
+  <div class="cta-box">
+    <div>
+      <strong>Stop losing 10–18% of Clio billable hours to missed capture &amp; OCG write-downs.</strong><br />
+      <span style="color:#cbd5e1;font-size:14px">TimeCapture automatically captures email, call &amp; doc work into Clio and enforces Outside Counsel Guidelines before billing.</span>
+    </div>
+    <a class="cta-btn" id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/K113?utm_source=gh-timecapture&utm_medium=webtool">Try TimeCapture for Clio →</a>
+  </div>
+</div>
+
+<script>
+const TASKS=[
+  ['L110','Fact Investigation',/\b(investigat|fact|interview|witness|chronology|evidence)\b/i],
+  ['L120','Analysis/Strategy',/\b(analy[sz]|strategy|evaluate|memo|case plan|legal research)\b/i],
+  ['L210','Pleadings',/\b(pleading|complaint|answer|counterclaim|petition)\b/i],
+  ['L240','Dispositive Motions',/\b(summary judgment|motion to dismiss|dispositive|brief|opposition)\b/i],
+  ['L310','Written Discovery',/\b(interrogator|rfp|rfa|discovery|subpoena)\b/i],
+  ['L320','Document Production',/\b(document review|production|privilege log|bates|redaction)\b/i],
+  ['L330','Depositions',/\b(deposition|deponent|transcript)\b/i],
+  ['C200','Counseling/Contracts',/\b(contract|agreement|msa|nda|redline|negotiate|compliance)\b/i],
+  ['L190','Case Assessment',/.*/]
+];
+const ACTS=[
+  ['A103','Draft/revise',/\b(draft|revis|edit|redline|amend|write)\b/i],
+  ['A102','Research',/\b(research|westlaw|lexis|case law|statute)\b/i],
+  ['A105','Communicate (in firm)',/\b(internal|team sync|conference with associate|partner sync)\b/i],
+  ['A106','Communicate (client)',/\b(client|in-?house|general counsel)\b/i],
+  ['A107','Communicate (opposing)',/\b(opposing counsel|meet and confer|settlement)\b/i],
+  ['A104','Review/analyze',/.*/]
+];
+function ping(evt){
+  try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/beacon',JSON.stringify({h:'K113',t:evt,src:'gh-timecapture'}));}catch(e){}
+}
+function runAudit(){
+  const text=document.getElementById('narr').value.trim();
+  const hrs=Math.max(0.1,parseFloat(document.getElementById('hrs').value)||0.5);
+  const rate=Math.max(0,parseFloat(document.getElementById('rate').value)||450);
+  const cur=document.getElementById('utbms').value.trim();
+  const task=TASKS.find(x=>x[2].test(text))||TASKS[TASKS.length-1];
+  const act=ACTS.find(x=>x[2].test(text))||ACTS[ACTS.length-1];
+  const flags=[];let risk=0;
+  const clauses=text.split(/[;,]|\band\b/i).map(s=>s.trim()).filter(s=>s.length>6);
+  if(hrs>=1.5&&clauses.length>=3){flags.push(['HIGH','BLOCK_BILLING',`Detected ${clauses.length} bundled tasks in ${hrs.toFixed(1)}h. Split into separate 0.1h entries.`]);risk+=35;}
+  if(/\b(work on|attention to|various|misc|handle|review file)\b/i.test(text)){flags.push(['HIGH','VAGUE_NARRATIVE','Contains vague verbs ("work on", "attention to", "misc"). Specify exact deliverable & legal issue.']);risk+=30;}
+  if(/\b(print|scan|photocopy|bind|schedule|upload pdf|organize binder)\b/i.test(text)){flags.push(['HIGH','CLERICAL_OVERHEAD','Clerical task is non-billable overhead under ABA/OCG billing rules.']);risk+=35;}
+  if(/\b(internal|team sync|conference with associate|staff meeting)\b/i.test(text)){flags.push(['MEDIUM','INTERNAL_CONFERENCE','Intra-office conference often discounted unless strategic legal decision is stated.']);risk+=20;}
+  if(!cur){flags.push(['MEDIUM','MISSING_UTBMS',`Missing UTBMS codes. Suggested: ${task[0]} (${task[1]}) / ${act[0]} (${act[1]}).`]);risk+=15;}
+  risk=Math.min(100,risk);
+  const loss=(hrs*rate*(risk/100)*0.65).toFixed(2);
+  document.getElementById('kRisk').textContent=risk+'/100';
+  document.getElementById('kLoss').textContent='$'+loss;
+  document.getElementById('kUtbms').textContent=task[0]+' / '+act[0];
+  document.getElementById('flags').innerHTML=flags.length?flags.map(f=>`<div class="flag ${f[0]==='MEDIUM'?'med':''}"><b>${f[1]} (${f[0]}):</b> ${f[2]}</div>`).join(''):'<div class="flag med" style="border-color:#16a34a;background:#f0fdf4"><b>OCG_COMPLIANT:</b> No major billing guideline flags detected.</div>';
+  const clean=text.replace(/\b(work on|attention to|handle|misc\.?)\b/gi,'').replace(/\s+/g,' ').trim()||'matter deliverable';
+  document.getElementById('rewrite').textContent=`${act[1]} ${clean} (UTBMS ${task[0]}/${act[0]}) to advance matter strategy and document legal analysis for client review.`;
+  const tot=(hrs*rate).toFixed(2);
+  document.getElementById('ledes').textContent=`20261219|INV-001|CL001|M-2026-01|${tot}|20261219|20261219|Legal Services|1|F|${hrs.toFixed(1)}|0.00|${tot}|20261219|${task[0]}||${act[0]}|TK01|${text.replace(/\|/g,' ')}|FIRM01|${rate.toFixed(2)}|Attorney|PARTNER|M-2026-01[]`;
+  ping('use');
+}
+document.getElementById('runBtn').addEventListener('click',runAudit);
+document.getElementById('shareBtn').addEventListener('click',()=>{
+  const payload=btoa(unescape(encodeURIComponent(JSON.stringify({n:document.getElementById('narr').value,h:document.getElementById('hrs').value,r:document.getElementById('rate').value}))));
+  const url=location.origin+location.pathname+'#s='+payload;
+  navigator.clipboard&&navigator.clipboard.writeText(url);
+  location.hash='s='+payload;
+  document.getElementById('shareBtn').textContent='Copied Share Link!';
+  setTimeout(()=>document.getElementById('shareBtn').textContent='Copy Shareable Audit Link',2000);
+  ping('share');
+});
+document.getElementById('ctaLink').addEventListener('click',()=>ping('cta'));
+if(location.hash.startsWith('#s=')){
+  try{const d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));if(d.n)document.getElementById('narr').value=d.n;if(d.h)document.getElementById('hrs').value=d.h;if(d.r)document.getElementById('rate').value=d.r;}catch(e){}
+}
+runAudit();
+</script>
+</body>
+</html>

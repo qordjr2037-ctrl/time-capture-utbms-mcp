@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/time-capture-utbms-mcp",
+  "title": "TimeCapture UTBMS & LEDES Legal Billing Guideline Auditor",
+  "description": "Offline ABA UTBMS / LEDES 1998B time capture & Outside Counsel Guideline (OCG) billing compliance MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/time-capture-utbms-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/time-capture-utbms-mcp/releases/download/v0.1.0/time-capture-utbms-mcp-0.1.0.mcpb",
+      "fileSha256": "ce3b53d7071f57848894d65f128c0fa04f5151fa42b13469887c61350c6cf225",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
