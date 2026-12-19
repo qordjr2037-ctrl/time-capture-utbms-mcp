@@ -1,5 +1,7 @@
 # TimeCapture UTBMS & LEDES Billing Guideline MCP Server
 
+[![time-capture-utbms-mcp MCP server](https://glama.ai/mcp/servers/qordjr2037-ctrl/time-capture-utbms-mcp/badges/score.svg)](https://glama.ai/mcp/servers/qordjr2037-ctrl/time-capture-utbms-mcp)
+
 Offline **ABA UTBMS / LEDES 1998B** time capture and **Outside Counsel Guideline (OCG)** billing compliance MCP server for Clio law firms, legal ops, and billing teams.
 
 - **Free Interactive Web Auditor (no install):** https://qordjr2037-ctrl.github.io/time-capture-utbms-mcp/
