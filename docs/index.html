@@ -151,7 +151,7 @@ runAudit();
   <form id="wa-order-form-K113" method="post" action="https://4eok.185.8.106.224.sslip.io/h/K113/order">
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0" aria-hidden="true"><input type="text" name="website" value="" tabindex="-1" autocomplete="off"></div>
-    <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Attorney activity / raw time entries *</label><textarea name="activity" data-wa-field="activity" rows="2" maxlength="6000" required placeholder="0.8h Draft motion to compel discovery responses; 0.4h client call on depo schedule" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"></textarea><label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Client OCG / billing guidelines (optional)</label><textarea name="guidelines" data-wa-field="guidelines" rows="2" maxlength="6000" placeholder="No block billing; ABA UTBMS L-codes required" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"></textarea>
+    <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Attorney activity / raw time entries *</label><textarea name="activity" data-wa-field="activity" rows="2" maxlength="6000" required placeholder="0.8h Draft motion to compel discovery responses; 0.4h client call on depo schedule" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">0.8h Draft motion to compel discovery responses; 0.4h client call on depo schedule</textarea><label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Client OCG / billing guidelines (optional)</label><textarea name="guidelines" data-wa-field="guidelines" rows="2" maxlength="6000" placeholder="No block billing; ABA UTBMS L-codes required" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">No block billing; ABA UTBMS L-codes required</textarea>
     <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Email for delivery notice (optional)</label>
     <input type="email" name="email" maxlength="600" placeholder="you@company.com" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">
     <label style="display:flex;align-items:flex-start;gap:8px;margin:10px 0 14px;font-size:12px;color:#475569">
@@ -159,8 +159,8 @@ runAudit();
       <span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and not professional legal/medical/financial advice.</span>
     </label>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
-      <button type="submit" style="padding:10px 18px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer">Pay &amp; start · US$ 99 / month</button>
-      <button type="submit" name="plan" value="free" style="padding:10px 18px;background:#fff;color:#1e293b;border:1px solid #94a3b8;border-radius:8px;font-weight:700;cursor:pointer">Try 1 free first</button>
+      <button type="submit" name="plan" value="free" style="padding:11px 20px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer">Try 1 free first — 60s full report (No card)</button>
+      <button type="submit" style="padding:11px 18px;background:#fff;color:#1e293b;border:1px solid #94a3b8;border-radius:8px;font-weight:700;cursor:pointer">Pay &amp; start · US$ 99 / month</button>
     </div>
   </form>
   <script>
@@ -175,7 +175,11 @@ runAudit();
       }
     }
     syncPrimary();
-    f.addEventListener('submit', function(){
+    document.querySelectorAll('textarea:not([data-wa-field]),input:not([data-wa-field])').forEach(function(el){el.addEventListener('input', syncPrimary);});
+    f.querySelectorAll('button[type="submit"]').forEach(function(btn){btn.addEventListener('pointerdown', syncPrimary);btn.addEventListener('click', syncPrimary);});
+    f.addEventListener('submit', function(e){
+      if(/Edge\/1[2-8]\./i.test(navigator.userAgent||'')){ e.preventDefault(); return; }
+
       syncPrimary();
       try {
         var p = JSON.stringify({p:'gh:/time-capture-utbms-mcp', e:'cta', d:Math.round(performance.now()), a:1, r:(document.referrer||(location.search.indexOf('utm_')>=0?'utm:'+location.search.slice(0,120):(location.hash.indexOf('r=')>=0?'utm:#r':'')))});
